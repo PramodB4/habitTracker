@@ -524,6 +524,15 @@ footer .link {
   background: #e1eed8;
   color: #52875b;
 }
+.edit-habit {
+  min-width: 40px;
+  color: var(--green);
+  background: var(--side);
+}
+.edit-habit svg {
+  width: 17px;
+  height: 17px;
+}
 .streak {
   color: var(--sub);
   gap: 4px;

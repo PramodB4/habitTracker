@@ -23,6 +23,7 @@ import {
   NotebookPen,
   Undo2,
   Flame,
+  Pencil,
 } from "lucide-react";
 import "@fontsource-variable/nunito/index.css";
 import "@fontsource/lora/latin-500.css";
@@ -241,6 +242,14 @@ export default function App() {
                   " " +
                   (r.f.unit || (r.f.measure === "Duration" ? "min" : "times"))}
           </small>
+        </button>
+        <button
+          className="edit-habit"
+          aria-label={`Edit habit: ${r.f.title}`}
+          title="Edit habit"
+          onClick={() => open(r)}
+        >
+          <Pencil />
         </button>
         <button
           className="streak"
@@ -600,7 +609,7 @@ export default function App() {
             title="My habits"
             action={plus(() => create("Habits"), "New habit")}
           >
-            <p>Tap a flame for streaks and history.</p>
+            <p>Tap the pencil to edit a habit or the flame to see its history.</p>
             {get("Habit").map(habitItem)}
           </Card>
         )}
