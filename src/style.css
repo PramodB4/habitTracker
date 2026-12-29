@@ -137,7 +137,7 @@ nav button span {
   font-size: 11px;
   letter-spacing: 0.16em;
 }
-nav button:last-child {
+nav button:nth-last-child(2) {
   margin-top: 12px;
   border-top: 1px solid var(--line);
 }
@@ -741,14 +741,30 @@ main > footer {
     gap: 0;
   }
 }
+.more-nav {
+  display: none;
+}
+.space-link {
+  width: 100%;
+  min-height: 50px;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 0 14px;
+}
+.space-link[aria-current] {
+  background: var(--soft);
+}
 @media (max-width: 880px) {
   aside {
     display: contents;
   }
   .brand,
   .asideFoot,
-  nav button:nth-child(n + 6) {
+  nav button:nth-child(n + 6):not(.more-nav) {
     display: none;
+  }
+  .more-nav {
+    display: inline-flex;
   }
   nav {
     position: fixed;

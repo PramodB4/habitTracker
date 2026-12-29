@@ -1,4 +1,7 @@
+import { useState } from "react";
+import { Modal } from "./Editor";
 import {
+  Ellipsis,
   House,
   CircleCheckBig,
   CalendarDays,
@@ -25,6 +28,7 @@ const nav = {
   Settings,
 };
 export type Page = keyof typeof nav;
+const space = Object.entries(nav).slice(5);
 export function Navigation({
   page,
   go,
@@ -32,6 +36,7 @@ export function Navigation({
   page: Page;
   go: (v: Page) => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
   return (
     <aside>
       <button className="brand" onClick={() => go("Home")}>
@@ -50,7 +55,35 @@ export function Navigation({
             {v}
           </button>
         ))}
+        <button
+          className={`more-nav ${space.some(([name]) => name === page) ? "active" : ""}`}
+          aria-haspopup="dialog"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(true)}
+        >
+          <Ellipsis />
+          More
+        </button>
       </nav>
+      {expanded && (
+        <Modal close={() => setExpanded(false)}>
+          <h2>My Space</h2>
+          {space.map(([name, Icon]) => (
+            <button
+              key={name}
+              className="space-link"
+              aria-current={page === name ? "page" : undefined}
+              onClick={() => {
+                setExpanded(false);
+                go(name as Page);
+              }}
+            >
+              <Icon />
+              {name}
+            </button>
+          ))}
+        </Modal>
+      )}
       <div className="asideFoot">
         <Leaf />
         Little steps,
